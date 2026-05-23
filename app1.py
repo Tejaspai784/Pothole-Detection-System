@@ -2,21 +2,15 @@ from flask import Flask, render_template,request
 import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
-import dataset
 import tensorflow.compat.v1 as tf
 tf.compat.v1.disable_eager_execution()
 import numpy as np
 import os
 import cv2
 import time
-import time
 import serial
-import sys
-import sys
 import telepot
-import urllib.request
 start = time.time()
-import telepot
 import webbrowser
 CATEGORIES = ["Potholes","Roads"]
 #CATEGORIES = ["Un Riped","Riped", "Damaged"]
@@ -38,7 +32,6 @@ def handle(msg):
     bot.sendMessage(chat_id, "Welcome to ROBOT Bot")
   
   else:
-    buz.beep(0.1, 0.1, 1)
     receiveTelegramMessage = True
 def capture():
     
@@ -55,17 +48,13 @@ print("Telegram bot is ready")
 bot.sendMessage(chat_id, 'BOT STARTED')
 kk=0
 def GPS_Info():
-    global NMEA_buff
     global lat_in_degrees
     global long_in_degrees
-    nmea_time = []
     nmea_latitude = []
     nmea_longitude = []
-    nmea_time = NMEA_buff[0]                    #extract time from GPGGA string
     nmea_latitude = NMEA_buff[1]                #extract latitude from GPGGA string
     nmea_longitude = NMEA_buff[3]               #extract longitude from GPGGA string
     
-    #print("NMEA Time: ", nmea_time,'\n')
     #print ("NMEA Latitude:", nmea_latitude,"NMEA Longitude:", nmea_longitude,'\n')
     try:
         lat = float(nmea_latitude)                  #convert string into float for calculation
@@ -91,7 +80,6 @@ lat_in_degrees = 0
 long_in_degrees = 0
 kk=0
 start = time.time()
-from PIL import Image
 
 app = Flask(__name__)
 
@@ -109,6 +97,7 @@ def prediction():
     if (GPGGA_data_available>0):
         kk=1
         GPGGA_buffer = received_data.split("$GPGGA,",1)[1]  #store data coming after "$GPGGA," string 
+        global NMEA_buff
         NMEA_buff = (GPGGA_buffer.split(','))               #store comma separated data in buffer
         GPS_Info()                                          #get time, latitude, longitude
         map_link = 'http://maps.google.com/?q=' + str(lat_in_degrees) + ',' + str(long_in_degrees)    #create link to plot location on Google map
@@ -185,7 +174,6 @@ def prediction():
 
                 # Convert np.array to list
                 a = result[0].tolist()
-                r=0
 
                 # Finding the maximum of all outputs
                 max1 = max(a)

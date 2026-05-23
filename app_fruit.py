@@ -1,5 +1,4 @@
 from flask import Flask, render_template,request
-import dataset
 import tensorflow.compat.v1 as tf
 tf.compat.v1.disable_eager_execution()
 import numpy as np
@@ -11,7 +10,6 @@ import webbrowser
 CATEGORIES = ["Orange_black-spot","Blotch_Apple","Orange_citrus-canker", "Orange_freshoranges", "Normal_Apple", "Rot_Apple", "Scab_Apple"]
 
 start = time.time()
-from PIL import Image
 
 app = Flask(__name__)
 
@@ -88,7 +86,6 @@ def prediction():
 
                 # Convert np.array to list
                 a = result[0].tolist()
-                r=0
 
                 # Finding the maximum of all outputs
                 max1 = max(a)
