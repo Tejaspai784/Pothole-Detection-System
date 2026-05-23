@@ -1,7 +1,6 @@
 import RPi.GPIO as GPIO
 GPIO.setmode(GPIO.BCM)
 GPIO.setwarnings(False)
-import dataset
 import tensorflow.compat.v1 as tf
 tf.compat.v1.disable_eager_execution()
 import numpy as np
@@ -9,10 +8,7 @@ import os
 import cv2
 import time
 import serial
-import sys
-import sys
 import telepot
-import urllib.request
 start = time.time()
 video = cv2.VideoCapture(0)
 time.sleep(2)
@@ -56,18 +52,17 @@ print("Telegram bot is ready")
 
 bot.sendMessage(chat_id, 'BOT STARTED')
 def GPS_Info():
-    global NMEA_buff
+
     global lat_in_degrees
     global long_in_degrees
-    nmea_time = []
+
     nmea_latitude = []
     nmea_longitude = []
-    nmea_time = NMEA_buff[0]                    #extract time from GPGGA string
+
     nmea_latitude = NMEA_buff[1]                #extract latitude from GPGGA string
     nmea_longitude = NMEA_buff[3]               #extract longitude from GPGGA string
     
     #print("NMEA Time: ", nmea_time,'\n')
-    #print ("NMEA Latitude:", nmea_latitude,"NMEA Longitude:", nmea_longitude,'\n')
     try:
         lat = float(nmea_latitude)                  #convert string into float for calculation
         longi = float(nmea_longitude)               #convertr string into float for calculation
